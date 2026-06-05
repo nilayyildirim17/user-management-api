@@ -8,7 +8,6 @@ import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
-    // .env dosyasını okur, tüm uygulamada kullanılabilir yapar
     ConfigModule.forRoot({ isGlobal: true }),
 
     // Veritabanı bağlantısı
@@ -21,8 +20,8 @@ import { AuthModule } from './auth/auth.module';
         username: config.get<string>('DB_USERNAME'),
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_NAME'),
-        autoLoadEntities: true,   // entity'leri otomatik bulur
-        synchronize: true,        // tabloları otomatik oluşturur (SADECE geliştirmede!)
+        autoLoadEntities: true, 
+        synchronize: true,       
       }),
     }),
 
